@@ -1,0 +1,85 @@
+# TTA实验配置
+data:
+  base_dir: "/home/deploy/weatherxrx/LargeMicro4090"
+  data_dir: "/home/deploy/weatherxrx/LargeMicro4090/data"
+  npy_dir: "/home/deploy/weatherxrx/LargeMicro4090/data/npy"
+  norm_params_path: "/home/deploy/weatherxrx/LargeMicro4090/data/normalization_params.json"
+  checkpoint_dir: "/home/deploy/weatherxrx/LargeMicro4090/checkpoints"
+  result_dir: "/home/deploy/weatherxrx/LargeMicro4090/results"
+
+  input_vars: ["Ta", "RH", "WS", "P"]
+  target_var: "Ta"
+  target_var_idx: 0
+  lookback: 96
+  horizons: [24, 48, 96, 336]
+
+models:
+  base_models: ["iTransformer", "PatchTST", "TimeMixer"]
+  all_models: ["iTransformer", "PatchTST", "TimesNet", "DLinear", "FreTS", "TimeMixer"]
+
+tta_methods:
+  - name: "None"
+  - name: "RevIN"
+    params:
+      affine: false
+      eps: 1.0e-5
+  - name: "TAFAS"
+    params:
+      hidden_dim: 32
+      lr: 1.0e-3
+      init_gate: 0.01
+      adapt_steps: 1
+      adapt_every: 1
+      grad_clip: 1.0
+  - name: "DynaTTA"
+    params:
+      hidden_dim: 32
+      base_lr: 1.0e-3
+      init_gate: 0.01
+      adapt_steps: 1
+      adapt_every: 1
+      grad_clip: 1.0
+      window_size: 48
+      warmup_steps: 2
+      lr_scale: 2.0
+      gate_scale: 5.0
+      threshold: 0.3
+  - name: "AgriTTABase"
+    params:
+      hidden_dim: 32
+      base_lr: 1.0e-3
+      init_gate: 0.01
+      adapt_every: 1
+      grad_clip: 1.0
+      window_size: 48
+      warmup_steps: 2
+      lr_scale: 2.0
+      gate_scale: 5.0
+      threshold: 0.3
+      default_period: 48
+      lambda_huber: 1.0
+      lambda_freq: 0.1
+      lambda_physics: 0.05
+      huber_delta: 1.0
+      freq_k: 12
+
+experiment:
+  stations:
+    - "实验站"
+    - "王庄"
+    - "育苗园"
+    - "槐桥"
+    - "南里岳"
+    - "安寨"
+    - "白寨"
+    - "大河道"
+    - "侯村"
+    - "依庄"
+  batch_size: 512
+  device: "cuda:0"
+
+  scenarios:
+    - name: "standard"
+    - name: "cross_time"
+    - name: "cross_station"
+    - name: "extreme"

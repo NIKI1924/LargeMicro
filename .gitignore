@@ -1,0 +1,52 @@
+# Model weights
+*.pth
+*.pt
+*.ckpt
+checkpoints/
+checkpoints_*/
+
+# Data files
+*.npy
+*.npz
+*.csv
+*.nc
+*.hgt
+*.tif
+data/
+samples/
+samples_*/
+normalization/
+normalization_*/
+processed/
+results/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Node.js
+node_modules/
+.next/
+out/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+*.key
+*.pem
+
+# Logs
+*.log
+nohup.out
