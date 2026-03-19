@@ -145,7 +145,7 @@ class TimesNet(nn.Module):
         # Embedding
         x = self.embed(x)  # (batch, seq_len, d_model)
 
-        # 简化：直接用Conv1D模拟
+       
         x = x.permute(0, 2, 1)  # (batch, d_model, seq_len)
         x = x.unsqueeze(-1)  # (batch, d_model, seq_len, 1)
 
